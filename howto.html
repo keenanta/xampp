@@ -1,0 +1,1955 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XAMPP Windows HOW-TO Guides — Apache Friends</title>
+    <meta
+      name="description"
+      content="XAMPP is an easy to install Apache distribution containing MariaDB, PHP and Perl."
+    />
+    <meta
+      name="keywords"
+      content="xampp, apache, php, perl, mysql, open source distribution"
+    />
+    <link href="/dashboard/images/favicon.png" rel="icon" type="image/png" />
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+            colors: {
+              xampp: {
+                50: "#fff7ed",
+                100: "#ffedd5",
+                200: "#fed7aa",
+                300: "#fdba74",
+                400: "#fb923c",
+                500: "#f97316",
+                600: "#ea580c",
+                700: "#c2410c",
+                800: "#9a3412",
+                900: "#7c2d12",
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Initialize theme before render to prevent flash -->
+    <script>
+      if (
+        localStorage.getItem("xampp-theme") === "dark" ||
+        (!("xampp-theme" in localStorage) &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    </script>
+  </head>
+  <body
+    class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col font-sans antialiased transition-colors duration-200 selection:bg-xampp-500 selection:text-white"
+  >
+    <!-- Top Navigation Header -->
+    <header
+      class="sticky top-0 z-50 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-200"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- Brand / Logo -->
+          <div class="flex items-center gap-3">
+            <a
+              href="/dashboard/"
+              class="flex items-center gap-3 group focus:outline-none"
+            >
+              <div
+                class="w-9 h-9 rounded-xl bg-gradient-to-br from-xampp-500 to-amber-600 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-xampp-500/20 group-hover:scale-105 transition-transform"
+              >
+                X
+              </div>
+              <div class="flex flex-col">
+                <span
+                  class="font-bold text-base tracking-tight text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+                >
+                  Apache Friends
+                </span>
+                <span
+                  class="text-[11px] font-mono text-slate-500 dark:text-slate-400 hidden sm:inline-block leading-none"
+                >
+                  XAMPP Dashboard
+                </span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Desktop Navigation Links -->
+          <nav
+            class="hidden md:flex items-center gap-1"
+            aria-label="Main Navigation"
+          >
+            <a
+              href="/dashboard/faq.html"
+              class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70 transition-colors"
+            >
+              FAQs
+            </a>
+            <a
+              href="/dashboard/howto.html"
+              aria-current="page"
+              class="px-3.5 py-2 rounded-lg text-sm font-semibold bg-xampp-50 text-xampp-600 dark:bg-xampp-500/15 dark:text-xampp-400 transition-colors"
+            >
+              HOW-TO Guides
+            </a>
+            <a
+              href="/dashboard/phpinfo.php"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70 transition-colors inline-flex items-center gap-1.5"
+            >
+              <span>PHPInfo</span>
+              <svg
+                class="w-3.5 h-3.5 opacity-60"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                />
+              </svg>
+            </a>
+            <a
+              href="/phpmyadmin/"
+              class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800/70 transition-colors inline-flex items-center gap-1.5"
+            >
+              <svg
+                class="w-4 h-4 text-xampp-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"
+                />
+              </svg>
+              <span>phpMyAdmin</span>
+            </a>
+          </nav>
+
+          <!-- Right Controls: Theme Toggle & Mobile Menu Button -->
+          <div class="flex items-center gap-2">
+            <!-- Dark/Light Mode Button -->
+            <button
+              id="theme-toggle"
+              type="button"
+              aria-label="Toggle Dark Mode"
+              class="p-2.5 rounded-xl text-slate-500 hover:text-slate-900 bg-slate-100/80 hover:bg-slate-200/70 dark:text-slate-400 dark:hover:text-white dark:bg-slate-800/80 dark:hover:bg-slate-700/70 transition-colors focus:outline-none focus:ring-2 focus:ring-xampp-500"
+            >
+              <!-- Sun Icon (shown in dark mode) -->
+              <svg
+                id="theme-toggle-light-icon"
+                class="hidden w-5 h-5 text-amber-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+                />
+              </svg>
+              <!-- Moon Icon (shown in light mode) -->
+              <svg
+                id="theme-toggle-dark-icon"
+                class="hidden w-5 h-5 text-slate-700"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+                />
+              </svg>
+            </button>
+
+            <!-- Mobile Menu Button -->
+            <button
+              id="mobile-menu-btn"
+              type="button"
+              aria-label="Open Navigation Menu"
+              aria-expanded="false"
+              class="md:hidden p-2.5 rounded-xl text-slate-600 hover:text-slate-900 bg-slate-100/80 hover:bg-slate-200/70 dark:text-slate-300 dark:hover:text-white dark:bg-slate-800/80 transition-colors focus:outline-none focus:ring-2 focus:ring-xampp-500"
+            >
+              <svg
+                id="menu-icon-open"
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+              <svg
+                id="menu-icon-close"
+                class="hidden w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-2 pb-4 space-y-1"
+      >
+        <a
+          href="/dashboard/faq.html"
+          class="block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+        >
+          FAQs
+        </a>
+        <a
+          href="/dashboard/howto.html"
+          class="block px-3.5 py-2.5 rounded-xl text-base font-semibold bg-xampp-50 text-xampp-600 dark:bg-xampp-500/15 dark:text-xampp-400"
+        >
+          HOW-TO Guides
+        </a>
+        <a
+          href="/dashboard/phpinfo.php"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+        >
+          <span>PHPInfo</span>
+          <svg
+            class="w-4 h-4 opacity-60"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+            />
+          </svg>
+        </a>
+        <a
+          href="/phpmyadmin/"
+          class="block px-3.5 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+        >
+          phpMyAdmin
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section
+        class="relative overflow-hidden border-b border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900/50"
+      >
+        <!-- Subtle Decorative Background Grid & Glow -->
+        <div
+          class="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:20px_20px] opacity-60 pointer-events-none"
+        ></div>
+        <div
+          class="absolute -top-24 right-1/4 w-96 h-96 bg-xampp-500/10 dark:bg-xampp-500/10 rounded-full blur-3xl pointer-events-none"
+        ></div>
+
+        <div
+          class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
+        >
+          <div class="max-w-3xl">
+            <!-- Platform Badge -->
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-xampp-50 text-xampp-700 border border-xampp-200/80 dark:bg-xampp-500/10 dark:text-xampp-300 dark:border-xampp-500/20 mb-4"
+            >
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                <path
+                  d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"
+                />
+              </svg>
+              <span>Windows Environment Documentation</span>
+            </div>
+
+            <h1
+              class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white"
+            >
+              Windows
+              <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-xampp-500 to-amber-500"
+                >HOW-TO Guides</span
+              >
+            </h1>
+            <p
+              class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed"
+            >
+              Step-by-step configuration tutorials, database administration
+              guides, and debugging workflows for your local XAMPP development
+              stack on Windows.
+            </p>
+          </div>
+
+          <!-- Search & Category Filter Toolbar -->
+          <div
+            class="mt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+          >
+            <!-- Live Search Input -->
+            <div class="relative w-full lg:max-w-md">
+              <div
+                class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none"
+              >
+                <svg
+                  class="w-5 h-5 text-slate-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                  />
+                </svg>
+              </div>
+              <input
+                id="guide-search"
+                type="text"
+                placeholder="Search guides (e.g., MySQL, Virtual Hosts, Xdebug)..."
+                class="w-full pl-10 pr-16 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-xampp-500 focus:border-xampp-500 transition-all shadow-sm"
+              />
+              <div
+                class="absolute inset-y-0 right-0 pr-3 flex items-center gap-1.5"
+              >
+                <button
+                  id="clear-search"
+                  type="button"
+                  class="hidden text-xs font-medium text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 px-1.5 py-0.5 rounded"
+                >
+                  Clear
+                </button>
+                <kbd
+                  class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-mono font-semibold text-slate-400 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md"
+                >
+                  /
+                </kbd>
+              </div>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div
+              id="category-filters"
+              class="flex flex-wrap items-center gap-2"
+              role="tablist"
+              aria-label="Guide Categories"
+            >
+              <button
+                type="button"
+                data-category="all"
+                class="filter-pill active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white dark:bg-xampp-500 dark:text-white shadow-sm transition-all"
+              >
+                All Guides <span class="ml-1 opacity-75 text-xs">(19)</span>
+              </button>
+              <button
+                type="button"
+                data-category="Database"
+                class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 hover:border-xampp-400 dark:hover:border-xampp-500/50 transition-all"
+              >
+                Database
+              </button>
+              <button
+                type="button"
+                data-category="Server & Apache"
+                class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 hover:border-xampp-400 dark:hover:border-xampp-500/50 transition-all"
+              >
+                Server & Apache
+              </button>
+              <button
+                type="button"
+                data-category="PHP & Debugging"
+                class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 hover:border-xampp-400 dark:hover:border-xampp-500/50 transition-all"
+              >
+                PHP & Debugging
+              </button>
+              <button
+                type="button"
+                data-category="Deployment & Tools"
+                class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700/80 hover:border-xampp-400 dark:hover:border-xampp-500/50 transition-all"
+              >
+                Deployment & Tools
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Guides Grid Section -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <!-- Results Status Bar -->
+        <div class="flex items-center justify-between mb-6">
+          <p
+            id="results-counter"
+            class="text-sm text-slate-500 dark:text-slate-400 font-medium"
+          >
+            Showing
+            <span class="text-slate-900 dark:text-white font-semibold">19</span>
+            documentation guides
+          </p>
+        </div>
+
+        <!-- Cards Grid (Populated & Interactive, with all 19 exact URLs) -->
+        <div
+          id="guides-grid"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+        >
+          <!-- 1. Backup and Restore MySQL/MariaDB Databases -->
+          <a
+            href="/dashboard/docs/backup-restore-mysql.html"
+            data-category="Database"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300"
+                  >Database</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Backup and Restore MySQL/MariaDB Databases
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Export, dump, and safely restore your local MariaDB or MySQL
+                databases using command-line tools or phpMyAdmin.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 2. Configure FTP Access -->
+          <a
+            href="/dashboard/docs/transfer-files-ftp.html"
+            data-category="Deployment & Tools"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300"
+                  >Deployment & Tools</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Configure FTP Access
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Set up FileZilla FTP Server in XAMPP to transfer files and test
+                remote upload workflows locally.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 3. Configure Virtual Hosts -->
+          <a
+            href="/dashboard/docs/configure-vhosts.html"
+            data-category="Server & Apache"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300"
+                  >Server & Apache</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Configure Virtual Hosts
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Host multiple local websites using custom domain names by
+                configuring Apache httpd-vhosts.conf and Windows hosts.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 4. Configure Wildcard-Based Subdomains -->
+          <a
+            href="/dashboard/docs/configure-wildcard-subdomains.html"
+            data-category="Server & Apache"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300"
+                  >Server & Apache</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Configure Wildcard-Based Subdomains
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Route dynamic subdomains automatically to project directories
+                for multi-tenant web applications.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 5. Deploy an Application Using Git -->
+          <a
+            href="/dashboard/docs/deploy-git-app.html"
+            data-category="Deployment & Tools"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300"
+                  >Deployment & Tools</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Deploy an Application Using Git
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Clone repositories and automate local deployments directly into
+                your XAMPP htdocs workspace using Git.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 6. Reset the MySQL/MariaDB Root Password -->
+          <a
+            href="/dashboard/docs/reset-mysql-password.html"
+            data-category="Database"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300"
+                  >Database</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Reset the MySQL/MariaDB Root Password
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Recover database access and update phpMyAdmin credentials if you
+                lose your root database password.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 7. Send Mail with PHP -->
+          <a
+            href="/dashboard/docs/send-mail.html"
+            data-category="PHP & Debugging"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-purple-50 text-purple-700 dark:bg-purple-500/10 dark:text-purple-300"
+                  >PHP & Debugging</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Send Mail with PHP
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Configure sendmail and SMTP settings in php.ini to dispatch test
+                emails from your local PHP scripts.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 8. Use SQLite with PHP -->
+          <a
+            href="/dashboard/docs/use-sqlite.html"
+            data-category="Database"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300"
+                  >Database</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Use SQLite with PHP
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Enable and query lightweight, serverless SQLite databases via
+                PDO in your PHP applications.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 9. Activate and Use Xdebug -->
+          <a
+            href="/dashboard/docs/activate-use-xdebug.html"
+            data-category="PHP & Debugging"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-purple-50 text-purple-700 dark:bg-purple-500/10 dark:text-purple-300"
+                  >PHP & Debugging</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Activate and Use Xdebug
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Enable step-through debugging, stack traces, and performance
+                profiling for PHP inside your IDE.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 10. Start a New Zend Framework 1.x Project -->
+          <a
+            href="/dashboard/docs/create-framework-project-zf1.html"
+            data-category="Deployment & Tools"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300"
+                  >Deployment & Tools</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Start a New Zend Framework 1.x Project
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Scaffold and configure a legacy Zend Framework 1.x application
+                inside your XAMPP environment.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 11. Start a New Zend Framework 2.x Project -->
+          <a
+            href="/dashboard/docs/create-framework-project-zf2.html"
+            data-category="Deployment & Tools"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300"
+                  >Deployment & Tools</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Start a New Zend Framework 2.x Project
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Bootstrap a Zend Framework 2.x skeleton project using Composer
+                and custom Apache virtual hosts.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 12. Troubleshoot Apache Startup Problems -->
+          <a
+            href="/dashboard/docs/troubleshoot-apache.html"
+            data-category="Server & Apache"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300"
+                  >Server & Apache</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Troubleshoot Apache Startup Problems
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Resolve port 80/443 conflicts, missing dependencies, and error
+                logs when Apache fails to start on Windows.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 13. Change the MySQL Temporary Files Directory -->
+          <a
+            href="/dashboard/docs/change-mysql-temp-dir.html"
+            data-category="Database"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300"
+                  >Database</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Change the MySQL Temporary Files Directory
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Relocate MariaDB/MySQL tmpdir in my.ini to prevent disk space
+                bottlenecks on your primary Windows drive.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 14. Increase the PHP File Upload Limit -->
+          <a
+            href="/dashboard/docs/increase-php-file-upload-limit.html"
+            data-category="PHP & Debugging"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-purple-50 text-purple-700 dark:bg-purple-500/10 dark:text-purple-300"
+                  >PHP & Debugging</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Increase the PHP File Upload Limit
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Adjust upload_max_filesize and post_max_size in php.ini to
+                import large SQL dumps or media files.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 15. Enable Remote Access to phpMyAdmin -->
+          <a
+            href="/dashboard/docs/access-phpmyadmin-remotely.html"
+            data-category="Database"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300"
+                  >Database</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Enable Remote Access to phpMyAdmin
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Safely update httpd-xampp.conf rules to permit trusted local
+                network devices to access phpMyAdmin.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 16. Auto-Start XAMPP -->
+          <a
+            href="/dashboard/docs/auto-start-xampp.html"
+            data-category="Deployment & Tools"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13 10V3L4 14h7v7l9-11h-7z"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300"
+                  >Deployment & Tools</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Auto-Start XAMPP
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Configure XAMPP services or the Control Panel to launch
+                automatically whenever Windows boots up.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 17. Use a Different PHP Version -->
+          <a
+            href="/dashboard/docs/use-different-php-version.html"
+            data-category="PHP & Debugging"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-purple-50 text-purple-700 dark:bg-purple-500/10 dark:text-purple-300"
+                  >PHP & Debugging</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Use a Different PHP Version
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Run multiple PHP versions side-by-side in XAMPP to test
+                compatibility across older and newer releases.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 18. Run PHP under FastCGI -->
+          <a
+            href="/dashboard/docs/use-php-fcgi.html"
+            data-category="PHP & Debugging"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-purple-50 text-purple-700 dark:bg-purple-500/10 dark:text-purple-300"
+                  >PHP & Debugging</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Run PHP under FastCGI
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Configure mod_fcgid with Apache on Windows to run PHP processes
+                via FastCGI for improved isolation.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+
+          <!-- 19. Configure and Use Apache Tomcat -->
+          <a
+            href="/dashboard/docs/configure-use-tomcat.html"
+            data-category="Server & Apache"
+            class="guide-card group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 hover:border-xampp-400 dark:hover:border-xampp-500/70 shadow-sm hover:shadow-lg hover:shadow-xampp-500/5 hover:-translate-y-0.5 transition-all duration-200"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <div
+                  class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
+                    />
+                  </svg>
+                </div>
+                <span
+                  class="px-2.5 py-1 rounded-lg text-xs font-medium bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300"
+                  >Server & Apache</span
+                >
+              </div>
+              <h2
+                class="text-base font-bold text-slate-900 dark:text-white group-hover:text-xampp-600 dark:group-hover:text-xampp-400 transition-colors"
+              >
+                Configure and Use Apache Tomcat
+              </h2>
+              <p
+                class="mt-2 text-sm text-slate-500 dark:text-slate-400 line-clamp-2"
+              >
+                Deploy Java Servlets and JSP web applications locally using
+                XAMPP's bundled Apache Tomcat server.
+              </p>
+            </div>
+            <div
+              class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-xampp-600 dark:text-xampp-400"
+            >
+              <span>Read Guide</span>
+              <svg
+                class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M17 8l4 4m0 0l-4 4m4-4H3"
+                />
+              </svg>
+            </div>
+          </a>
+        </div>
+
+        <!-- Empty State (Shown when search/filter yields 0 results) -->
+        <div
+          id="empty-state"
+          class="hidden text-center py-16 px-4 rounded-2xl bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-800"
+        >
+          <div
+            class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-4"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">
+            No matching guides found
+          </h3>
+          <p
+            class="mt-1 text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto"
+          >
+            We couldn't find any Windows HOW-TO guides matching your current
+            search or category filter.
+          </p>
+          <button
+            id="reset-filters-btn"
+            type="button"
+            class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-xampp-500 hover:bg-xampp-600 text-white shadow-sm transition-colors"
+          >
+            Reset Search & Filters
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+      class="bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800/80 transition-colors duration-200"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div
+          class="flex flex-col md:flex-row items-center justify-between gap-6"
+        >
+          <!-- Left: Social Links & Copyright -->
+          <div
+            class="flex flex-col sm:flex-row items-center gap-4 text-sm text-slate-500 dark:text-slate-400"
+          >
+            <div class="flex items-center gap-2">
+              <a
+                href="https://twitter.com/apachefriends"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow us on Twitter"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium transition-colors"
+              >
+                <svg
+                  class="w-4 h-4 text-sky-500"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+                  />
+                </svg>
+                <span>Follow us on Twitter</span>
+              </a>
+              <a
+                href="https://www.facebook.com/we.are.xampp"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Like us on Facebook"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium transition-colors"
+              >
+                <svg
+                  class="w-4 h-4 text-blue-600"
+                  fill="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"
+                  />
+                </svg>
+                <span>Like us on Facebook</span>
+              </a>
+            </div>
+            <span class="hidden sm:inline text-slate-300 dark:text-slate-700"
+              >|</span
+            >
+            <p class="text-xs sm:text-sm">
+              Copyright &copy; 2022, Apache Friends
+            </p>
+          </div>
+
+          <!-- Right: Footer Links & Fastly CDN -->
+          <div
+            class="flex flex-wrap items-center justify-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-400"
+          >
+            <a
+              href="https://www.apachefriends.org/blog.html"
+              class="hover:text-xampp-600 dark:hover:text-xampp-400 transition-colors"
+            >
+              Blog
+            </a>
+            <a
+              href="/privacy_policy.html"
+              class="hover:text-xampp-600 dark:hover:text-xampp-400 transition-colors"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="http://www.fastly.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-200/70 dark:hover:bg-slate-700/70 text-xs text-slate-600 dark:text-slate-300 transition-colors"
+            >
+              <span>CDN provided by</span>
+              <img
+                width="48"
+                src="/dashboard/images/fastly-logo.png"
+                data-2x="/dashboard/images/fastly-logo@2x.png"
+                alt="Fastly"
+                class="h-4 w-auto object-contain"
+                onerror="
+                  this.style.display = 'none';
+                  this.nextElementSibling.style.display = 'inline';
+                "
+              />
+              <span
+                class="hidden font-bold tracking-tight text-red-600 dark:text-red-400"
+                >Fastly</span
+              >
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Interactive Dashboard Script -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // --- 1. Theme Toggle Logic ---
+        const themeToggleBtn = document.getElementById("theme-toggle");
+        const lightIcon = document.getElementById("theme-toggle-light-icon");
+        const darkIcon = document.getElementById("theme-toggle-dark-icon");
+
+        function updateThemeIcons() {
+          if (document.documentElement.classList.contains("dark")) {
+            lightIcon.classList.remove("hidden");
+            darkIcon.classList.add("hidden");
+          } else {
+            darkIcon.classList.remove("hidden");
+            lightIcon.classList.add("hidden");
+          }
+        }
+
+        updateThemeIcons();
+
+        themeToggleBtn.addEventListener("click", () => {
+          document.documentElement.classList.toggle("dark");
+          const isDark = document.documentElement.classList.contains("dark");
+          localStorage.setItem("xampp-theme", isDark ? "dark" : "light");
+          updateThemeIcons();
+        });
+
+        // --- 2. Mobile Menu Toggle ---
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        const menuOpenIcon = document.getElementById("menu-icon-open");
+        const menuCloseIcon = document.getElementById("menu-icon-close");
+
+        mobileMenuBtn.addEventListener("click", () => {
+          const isHidden = mobileMenu.classList.toggle("hidden");
+          mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+          menuOpenIcon.classList.toggle("hidden", !isHidden);
+          menuCloseIcon.classList.toggle("hidden", isHidden);
+        });
+
+        // --- 3. Live Search & Category Filtering ---
+        const searchInput = document.getElementById("guide-search");
+        const clearSearchBtn = document.getElementById("clear-search");
+        const filterPills = document.querySelectorAll(".filter-pill");
+        const guideCards = document.querySelectorAll(".guide-card");
+        const resultsCounter = document.getElementById("results-counter");
+        const emptyState = document.getElementById("empty-state");
+        const guidesGrid = document.getElementById("guides-grid");
+        const resetFiltersBtn = document.getElementById("reset-filters-btn");
+
+        let activeCategory = "all";
+        let searchQuery = "";
+
+        function applyFilters() {
+          let visibleCount = 0;
+          const normalizedQuery = searchQuery.trim().toLowerCase();
+
+          // Toggle clear button visibility
+          if (normalizedQuery.length > 0) {
+            clearSearchBtn.classList.remove("hidden");
+          } else {
+            clearSearchBtn.classList.add("hidden");
+          }
+
+          guideCards.forEach((card) => {
+            const category = card.getAttribute("data-category");
+            const textContent = card.textContent.toLowerCase();
+
+            const matchesCategory =
+              activeCategory === "all" || category === activeCategory;
+            const matchesSearch =
+              normalizedQuery === "" || textContent.includes(normalizedQuery);
+
+            if (matchesCategory && matchesSearch) {
+              card.classList.remove("hidden");
+              visibleCount++;
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+
+          // Update counter text
+          resultsCounter.innerHTML = `Showing <span class="text-slate-900 dark:text-white font-semibold">${visibleCount}</span> ${visibleCount === 1 ? "guide" : "documentation guides"}`;
+
+          // Toggle empty state
+          if (visibleCount === 0) {
+            guidesGrid.classList.add("hidden");
+            emptyState.classList.remove("hidden");
+          } else {
+            guidesGrid.classList.remove("hidden");
+            emptyState.classList.add("hidden");
+          }
+        }
+
+        // Search input listener
+        searchInput.addEventListener("input", (e) => {
+          searchQuery = e.target.value;
+          applyFilters();
+        });
+
+        // Clear search button
+        clearSearchBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          searchQuery = "";
+          searchInput.focus();
+          applyFilters();
+        });
+
+        // Category pill clicks
+        filterPills.forEach((pill) => {
+          pill.addEventListener("click", () => {
+            activeCategory = pill.getAttribute("data-category");
+
+            // Update active pill styles
+            filterPills.forEach((btn) => {
+              btn.classList.remove(
+                "active",
+                "bg-slate-900",
+                "text-white",
+                "dark:bg-xampp-500",
+                "font-semibold",
+              );
+              btn.classList.add(
+                "bg-white",
+                "dark:bg-slate-800/80",
+                "text-slate-600",
+                "dark:text-slate-300",
+                "border",
+                "border-slate-200",
+                "dark:border-slate-700/80",
+                "font-medium",
+              );
+            });
+
+            pill.classList.add(
+              "active",
+              "bg-slate-900",
+              "text-white",
+              "dark:bg-xampp-500",
+              "font-semibold",
+            );
+            pill.classList.remove(
+              "bg-white",
+              "dark:bg-slate-800/80",
+              "text-slate-600",
+              "dark:text-slate-300",
+              "border",
+              "border-slate-200",
+              "dark:border-slate-700/80",
+              "font-medium",
+            );
+
+            applyFilters();
+          });
+        });
+
+        // Reset all filters button
+        resetFiltersBtn.addEventListener("click", () => {
+          searchInput.value = "";
+          searchQuery = "";
+          activeCategory = "all";
+          filterPills[0].click();
+        });
+
+        // Keyboard shortcut '/' to focus search bar
+        document.addEventListener("keydown", (e) => {
+          if (
+            e.key === "/" &&
+            document.activeElement !== searchInput &&
+            !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)
+          ) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
