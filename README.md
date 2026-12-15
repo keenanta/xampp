@@ -95,10 +95,6 @@ Contributions, suggestions, and improvements are welcome!
 
 Feel free to fork this repository, submit issues, or create pull requests.
 
-## 📄 License
-
-Specify your preferred open-source license here (for example, MIT License).
-
 ---
 
 <p align="center">
